@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mittawa Construction | Durban's Premier Contracting Firm</title>
+  <meta name="description" content="Mittawa Construction – Premier civil contracting, tarring, architectural floor plans, residential and commercial building in Durban, South Africa." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons (lightweight icon set) -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES (Design Tokens)
+    ============================================================ */
+    :root {
+      --charcoal:      #1A1A1C;
+      --charcoal-mid:  #252528;
+      --charcoal-light:#2E2E32;
+      --gold:          #D4A017;
+      --gold-light:    #E8B420;
+      --gold-dark:     #B88A0F;
+      --slate-white:   #F4F4F0;
+      --off-white:     #EAEAE6;
+      --text-body:     #5A5A60;
+      --text-light:    #8A8A94;
+      --border-light:  rgba(212,160,23,0.2);
+      --border-dark:   rgba(255,255,255,0.08);
+
+      --font-display:  'Montserrat', sans-serif;
+      --font-body:     'Barlow', sans-serif;
+
+      --radius-sm:     4px;
+      --radius-md:     8px;
+      --radius-lg:     16px;
+      --shadow-card:   0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lifted: 0 12px 40px rgba(0,0,0,0.16);
+      --transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--slate-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212,160,23,0.4);
+    }
+    .btn-outline-gold {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+    .btn-outline-white {
+      border: 2px solid rgba(255,255,255,0.7);
+      color: #fff;
+    }
+    .btn-outline-white:hover {
+      background: #fff;
+      color: var(--charcoal);
+    }
+
+    /* ============================================================
+       SCROLL ANIMATION BASE
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+      padding: 24px 0;
+    }
+    #navbar.scrolled {
+      background: rgba(26,26,28,0.97);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav-logo-main {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      line-height: 1;
+    }
+    .nav-logo-main span { color: var(--gold); }
+    .nav-logo-sub {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 100%;
+      height: 2px;
+      background: var(--gold);
+      transition: right var(--transition);
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { right: 0; }
+    .nav-cta { margin-left: 8px; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--charcoal);
+      z-index: 999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      padding: 40px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--charcoal);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(26,26,28,0.95) 0%, rgba(26,26,28,0.70) 50%, rgba(26,26,28,0.90) 100%),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;
+    }
+    /* Diagonal accent stripe */
+    .hero-stripe {
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(212,160,23,0.07) 40%);
+      pointer-events: none;
+    }
+    /* Animated construction grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212,160,23,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,160,23,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 160px 0 100px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid rgba(212,160,23,0.4);
+      border-radius: 2px;
+      margin-bottom: 28px;
+      background: rgba(212,160,23,0.08);
+    }
+    .hero-badge span {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: #fff;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .hero-heading .accent { color: var(--gold); }
+    .hero-heading .outline {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.3);
+      color: transparent;
+    }
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat-value {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      right: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      writing-mode: vertical-rl;
+    }
+    .scroll-indicator span {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(212,160,23,0.8), transparent);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.6); opacity: 0.4; }
+    }
+
+    /* ============================================================
+       TICKER BAND
+    ============================================================ */
+    .ticker-band {
+      background: var(--gold);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .ticker-track {
+      display: flex;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 32px;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+    .ticker-item::after {
+      content: '◆';
+      font-size: 0.5rem;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    #services {
+      padding: 100px 0;
+      background: var(--slate-white);
+    }
+    .services-header {
+      max-width: 600px;
+      margin-bottom: 60px;
+    }
+    .services-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+    .services-desc {
+      color: var(--text-body);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--off-white);
+      border-radius: var(--radius-md);
+      padding: 36px 32px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lifted);
+      border-color: var(--border-light);
+    }
+    .service-icon-wrap {
+      width: 56px;
+      height: 56px;
+      background: rgba(212,160,23,0.1);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      transition: background var(--transition);
+    }
+    .service-card:hover .service-icon-wrap {
+      background: rgba(212,160,23,0.2);
+    }
+    .service-icon-wrap i {
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .service-tag {
+      padding: 4px 10px;
+      background: var(--off-white);
+      border-radius: 2px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-body);
+    }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: gap var(--transition);
+    }
+    .service-card:hover .service-link { gap: 12px; }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why {
+      padding: 100px 0;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    .why-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212,160,23,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,160,23,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .why-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-left .section-tag { color: var(--gold); }
+    .why-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .why-body {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+    .why-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .why-pillar {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+    .why-pillar:hover {
+      background: rgba(212,160,23,0.07);
+      border-color: rgba(212,160,23,0.2);
+      transform: translateX(6px);
+    }
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: rgba(212,160,23,0.15);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pillar-icon i { color: var(--gold); font-size: 1.3rem; }
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .pillar-text {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+    .why-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .why-card:first-child {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+      border-color: rgba(212,160,23,0.25);
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      background: rgba(212,160,23,0.1);
+      border-color: rgba(212,160,23,0.3);
+    }
+    .why-card-number {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .why-card-label {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ============================================================
+       GALLERY SECTION
+    ============================================================ */
+    #gallery {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .gallery-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--charcoal);
+      margin-bottom: 0;
+    }
+    .gallery-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-body);
+      background: #fff;
+      border: 1px solid var(--off-white);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+      border-color: var(--gold);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: var(--charcoal-light);
+      transition: var(--transition);
+    }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .gallery-item.tall .gallery-img { min-height: 480px; }
+    .gallery-item:hover .gallery-img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,26,28,0.9) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-info h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .gallery-info span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .gallery-cat-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      padding: 4px 10px;
+      background: var(--gold);
+      border-radius: 2px;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+    .gallery-item.hidden { display: none; }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about {
+      padding: 100px 0;
+      background: #fff;
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+    .about-img-accent {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      bottom: -24px;
+      right: -24px;
+      border: 6px solid #fff;
+      box-shadow: var(--shadow-lifted);
+    }
+    .about-badge-float {
+      position: absolute;
+      top: 32px;
+      left: -20px;
+      background: var(--gold);
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lifted);
+    }
+    .about-badge-float .num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+    .about-badge-float .lbl {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(26,26,28,0.7);
+    }
+    .about-heading {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--charcoal);
+      margin-bottom: 20px;
+    }
+    .about-body {
+      color: var(--text-body);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .about-value {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .about-value-check {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .about-value-check i { font-size: 0.65rem; color: var(--charcoal); }
+    .about-value span {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact {
+      padding: 100px 0;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-bg-accent {
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(212,160,23,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-left .why-heading { margin-bottom: 16px; }
+    .contact-body {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .contact-detail {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: rgba(212,160,23,0.12);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-icon i { color: var(--gold); font-size: 1.1rem; }
+    .contact-detail-label {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .contact-detail-value {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+    }
+
+    /* Form */
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .form-sub {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      transition: border-color var(--transition), background var(--transition);
+      outline: none;
+    }
+    .form-group select option { background: var(--charcoal); color: #fff; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: rgba(212,160,23,0.06);
+    }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: var(--charcoal);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212,160,23,0.35);
+    }
+    .form-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+    /* Success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px;
+    }
+    .form-success.show { display: block; }
+    .form-success i { font-size: 3rem; color: var(--gold); }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 16px 0 8px;
+    }
+    .form-success p { color: rgba(255,255,255,0.55); font-size: 0.9rem; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #111113;
+      padding: 64px 0 0;
+    }
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.88rem;
+      line-height: 1.8;
+      margin: 16px 0 24px;
+      max-width: 280px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-link {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-cert {
+      background: rgba(212,160,23,0.08);
+      border: 1px solid rgba(212,160,23,0.2);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .footer-cert-label {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .footer-cert-value {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      transition: color var(--transition);
+    }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #backToTop {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 46px;
+      height: 46px;
+      background: var(--gold);
+      color: var(--charcoal);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 900;
+      box-shadow: 0 4px 16px rgba(212,160,23,0.4);
+    }
+    #backToTop.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+    #backToTop:hover { transform: translateY(-3px); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .why-inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap { max-height: 400px; overflow: hidden; }
+      .about-img-main { height: 400px; }
+      .about-badge-float { left: 16px; }
+      .about-img-accent { right: 16px; bottom: -16px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-heading { font-size: 2.6rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.wide { grid-column: span 1; }
+      .gallery-item.tall { grid-row: span 1; }
+      .gallery-item.tall .gallery-img { min-height: 240px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+      .contact-form { padding: 28px 24px; }
+      .hero-stats { gap: 24px; }
+      .about-values { grid-template-columns: 1fr; }
+      .why-right { grid-template-columns: 1fr; }
+      .why-card:first-child { grid-column: 1; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       NAVBAR
+  ================================================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <div class="nav-logo-main">MITTA<span>WA</span></div>
+          <div class="nav-logo-sub">Construction Group</div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#gallery">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="btn btn-gold nav-cta">
+          <i class="ph ph-map-pin"></i>
+          Request Site Visit
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#why" class="mobile-link">Why Us</a>
+    <a href="#gallery" class="mobile-link">Projects</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#contact" class="btn btn-gold" style="margin-top:16px;">Request Site Visit</a>
+  </nav>
+
+  <!-- ================================================
+       HERO SECTION
+  ================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stripe"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content container">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Durban's Premier Contracting Firm</span>
+      </div>
+
+      <h1 class="hero-heading">
+        Building Durban's<br />
+        Future, From <span class="accent">Foundations</span><br />
+        to <span class="outline">Finishes</span>
+      </h1>
+
+      <p class="hero-sub">
+        Mittawa Construction delivers world-class civil engineering, 
+        architectural design, and building solutions across KwaZulu-Natal. 
+        Quality you can stand on. Craftsmanship that endures.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">
+          <i class="ph ph-map-pin"></i>
+          Request a Site Visit
+        </a>
+        <a href="#services" class="btn btn-outline-white">
+          <i class="ph ph-arrow-right"></i>
+          Explore Our Services
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">12+</div>
+          <div class="hero-stat-label">Years Active</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">350+</div>
+          <div class="hero-stat-label">Projects Completed</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">100%</div>
+          <div class="hero-stat-label">Safety Record</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">KZN</div>
+          <div class="hero-stat-label">Local Expertise</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       TICKER BAND
+  ================================================ -->
+  <div class="ticker-band" aria-hidden="true">
+    <div class="ticker-track">
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item">Road Tarring & Surfacing</span>
+      <span class="ticker-item">Architectural Floor Plans</span>
+      <span class="ticker-item">Residential Dwellings</span>
+      <span class="ticker-item">Commercial Projects</span>
+      <span class="ticker-item">Civil Contracting</span>
+      <span class="ticker-item">Site Preparation</span>
+      <span class="ticker-item">Durban-Based Experts</span>
+      <span class="ticker-item">Road Tarring & Surfacing</span>
+      <span class="ticker-item">Architectural Floor Plans</span>
+      <span class="ticker-item">Residential Dwellings</span>
+      <span class="ticker-item">Commercial Projects</span>
+      <span class="ticker-item">Civil Contracting</span>
+      <span class="ticker-item">Site Preparation</span>
+      <span class="ticker-item">Durban-Based Experts</span>
+    </div>
+  </div>
+
+  <!-- ================================================
+       SERVICES SECTION
+  ================================================ -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="section-tag">Our Core Services</div>
+        <h2 class="section-heading services-heading">
+          End-to-End Construction<br />Solutions, Built to Last
+        </h2>
+        <p class="services-desc">
+          From precision asphalt surfacing to full-scale commercial builds, 
+          Mittawa Construction brings technical excellence and local knowledge 
+          to every project in Durban and across KwaZulu-Natal.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Service 1: Tarring -->
+        <div class="service-card reveal">
+          <div class="service-icon-wrap">
+            <i class="ph ph-path"></i>
+          </div>
+          <h3 class="service-title">Road & Driveway Tarring</h3>
+          <p class="service-desc">
+            Professional asphalt surfacing and tar road construction using certified 
+            hot-mix and cold-mix applications. We handle everything from private 
+            residential driveways to municipal road upgrades — with precision sub-base 
+            preparation and durable wearing-course finishes built for KZN's climate.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Asphalt Surfacing</span>
+            <span class="service-tag">Road Rehabilitation</span>
+            <span class="service-tag">Kerbing</span>
+            <span class="service-tag">Line Marking</span>
+          </div>
+          <a href="#contact" class="service-link">
+            Get a Quote <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 2: Floor Plans -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap">
+            <i class="ph ph-blueprint"></i>
+          </div>
+          <h3 class="service-title">Architectural Floor Plans</h3>
+          <p class="service-desc">
+            Comprehensive architectural design and drafting services tailored to South 
+            African building regulations and NHBRC standards. Our in-house team produces 
+            detailed working drawings, structural layouts, plumbing schematics, and 
+            council-submission packages for both residential and commercial builds.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">2D & 3D Drafting</span>
+            <span class="service-tag">Council Submissions</span>
+            <span class="service-tag">Site Plans</span>
+          </div>
+          <a href="#contact" class="service-link">
+            Get a Quote <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 3: Residential -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap">
+            <i class="ph ph-house"></i>
+          </div>
+          <h3 class="service-title">Residential Dwellings</h3>
+          <p class="service-desc">
+            Full turnkey construction of single-family homes, townhouse complexes, 
+            and sectional title developments across Durban and the greater KZN region. 
+            From slab to roof, we manage every trade — ensuring structural integrity, 
+            superior finishes, and on-time delivery within agreed budgets.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">New Builds</span>
+            <span class="service-tag">Extensions</span>
+            <span class="service-tag">Renovations</span>
+            <span class="service-tag">Turnkey</span>
+          </div>
+          <a href="#contact" class="service-link">
+            Get a Quote <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 4: Commercial -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon-wrap">
+            <i class="ph ph-buildings"></i>
+          </div>
+          <h3 class="service-title">Commercial Building Projects</h3>
+          <p class="service-desc">
+            Large-scale commercial and industrial construction delivered to developer 
+            specifications and SANS standards. Mittawa has successfully completed office 
+            parks, retail centres, warehouses, and mixed-use developments — backed by 
+            rigorous project management, certified sub-contractors, and transparent reporting.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Office Parks</span>
+            <span class="service-tag">Retail Fit-Out</span>
+            <span class="service-tag">Industrial</span>
+            <span class="service-tag">Mixed-Use</span>
+          </div>
+          <a href="#contact" class="service-link">
+            Get a Quote <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 5: Civil -->
+        <div class="service-card reveal reveal-delay-4" style="grid-column: 1 / -1;">
+          <div style="display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap;">
+            <div style="flex:0 0 56px;">
+              <div class="service-icon-wrap" style="margin-bottom:0;">
+                <i class="ph ph-gear-six"></i>
+              </div>
+            </div>
+            <div style="flex:1; min-width:240px;">
+              <h3 class="service-title">General Civil Contracting</h3>
+              <p class="service-desc" style="max-width:700px;">
+                Our civil division covers the full spectrum of earthworks, drainage, 
+                stormwater management, retaining structures, and bulk services installation. 
+                We are equipped with modern plant and machinery, enabling efficient 
+                execution on public sector and private infrastructure projects across KwaZulu-Natal.
+              </p>
+              <div class="service-tags">
+                <span class="service-tag">Bulk Earthworks</span>
+                <span class="service-tag">Stormwater</span>
+                <span class="service-tag">Retaining Walls</span>
+                <span class="service-tag">Drainage</span>
+                <span class="service-tag">Site Clearing</span>
+                <span class="service-tag">Bulk Services</span>
+              </div>
+              <a href="#contact" class="service-link">Get a Quote <i class="ph ph-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       WHY CHOOSE US
+  ================================================ -->
+  <section id="why">
+    <div class="why-bg-pattern"></div>
+    <div class="container">
+      <div class="why-inner">
+
+        <div class="why-left">
+          <div class="section-tag">Why Choose Mittawa</div>
+          <h2 class="section-heading why-heading reveal">
+            Built on Trust,<br />Driven by Results
+          </h2>
+          <p class="why-body reveal reveal-delay-1">
+            Choosing the right contractor is the most critical decision on any project. 
+            Mittawa Construction has spent over a decade earning the trust of homeowners, 
+            developers, and municipalities across Durban and KwaZulu-Natal.
+          </p>
+
+          <div class="why-pillars">
+            <div class="why-pillar reveal reveal-delay-1">
+              <div class="pillar-icon"><i class="ph ph-shield-check"></i></div>
+              <div>
+                <div class="pillar-title">Zero-Compromise Safety</div>
+                <div class="pillar-text">
+                  All operations comply with the Occupational Health and Safety Act. 
+                  Our sites maintain 100% PPE compliance, daily risk assessments, 
+                  and certified safety officers on every project.
+                </div>
+              </div>
+            </div>
+
+            <div class="why-pillar reveal reveal-delay-2">
+              <div class="pillar-icon"><i class="ph ph-map-trifold"></i></div>
+              <div>
+                <div class="pillar-title">Durban Local Expertise</div>
+                <div class="pillar-text">
+                  Deep roots in KwaZulu-Natal mean we understand local geology, 
+                  council requirements, and supplier networks — translating into 
+                  faster permits, smarter sourcing, and zero bureaucratic surprises.
+                </div>
+              </div>
+            </div>
+
+            <div class="why-pillar reveal reveal-delay-3">
+              <div class="pillar-icon"><i class="ph ph-clock-countdown"></i></div>
+              <div>
+                <div class="pillar-title">On-Time, On-Budget Delivery</div>
+                <div class="pillar-text">
+                  We deploy dedicated project managers and structured Gantt-based 
+                  scheduling to ensure milestones are met. Clients receive weekly 
+                  progress reports — no surprises, no delays.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-right reveal reveal-delay-2">
+          <div class="why-card">
+            <div class="why-card-number">350+</div>
+            <div class="why-card-label">Projects Successfully Completed</div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-number">12+</div>
+            <div class="why-card-label">Years in KZN</div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-number">0</div>
+            <div class="why-card-label">LTI Safety Record</div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-number">98%</div>
+            <div class="why-card-label">Client Satisfaction Rate</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       GALLERY SECTION
+  ================================================ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <div>
+          <div class="section-tag">Our Work</div>
+          <h2 class="section-heading gallery-heading">Projects That<br />Speak for Themselves</h2>
+        </div>
+        <div class="gallery-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="tarring">Tarring</button>
+          <button class="filter-btn" data-filter="residential">Residential</button>
+          <button class="filter-btn" data-filter="commercial">Commercial</button>
+          <button class="filter-btn" data-filter="civil">Civil</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item tall reveal" data-category="tarring">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1555091097-2da872e5fb7c?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tarring project – KZN highway resurfacing" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Berea Road Resurfacing</h4>
+              <span>Durban CBD — Tarring & Surfacing</span>
+            </div>
+          </div>
+          <div class="gallery-cat-badge">Tarring</div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-1" data-category="residential">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=75" alt="Residential build Umhlanga" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Umhlanga Ridge Estate</h4>
+              <span>Umhlanga — Residential Build</span>
+            </div>
+          </div>
+          <div class="gallery-cat-badge">Residential</div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-2" data-category="commercial">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=75" alt="Commercial construction Durban" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>La Lucia Office Park</h4>
+              <span>La Lucia — Commercial</span>
+            </div>
+          </div>
+          <div class="gallery-cat-badge">Commercial</div>
+        </div>
+
+        <div class="gallery-item wide reveal reveal-delay-1" data-category="civil">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1603901622056-0a5bee231395?q=80&w=1162&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Civil earthworks KZN" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Cornubia Bulk Earthworks</h4>
+              <span>Cornubia — Civil Engineering</span>
+            </div>
+          </div>
+          <div class="gallery-cat-badge">Civil</div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-2" data-category="tarring">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1772852325224-f3caade1a5b5?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Driveway tarring" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Westville Driveway Complex</h4>
+              <span>Westville — Driveway Tarring</span>
+            </div>
+          </div>
+          <div class="gallery-cat-badge">Tarring</div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-3" data-category="residential">
+          <img class="gallery-img" src="https://images.unsplash.com/photo-1597047084993-bf337e09ede0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cmVzaWRlbnRpYWwlMjBidWlsZGluZ3xlbnwwfHwwfHx8MA%3D%3D" alt="Luxury home build Durban" loading="lazy" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Hillcrest Luxury Residence</h4>
+              <span>Hillcrest — Turnkey Residential</span>
+            </div>
+          </div>
+          <div class="gallery-cat-badge">Residential</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       ABOUT SECTION
+  ================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-img-wrap reveal">
+          <img class="about-img-main"
+            src="https://images.unsplash.com/photo-1609372200569-f9c007cdc5a7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Mittawa Construction team on site" />
+          <div class="about-badge-float">
+            <div class="num">12+</div>
+            <div class="lbl">Years of<br />Excellence</div>
+          </div>
+          <img class="about-img-accent"
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=75"
+            alt="Construction detail" />
+        </div>
+
+        <div class="about-right reveal reveal-delay-2">
+          <div class="section-tag">About Mittawa</div>
+          <h2 class="section-heading about-heading">
+            Durban Roots.<br />National Standards.
+          </h2>
+          <p class="about-body">
+            Mittawa Construction was founded with a single conviction: that Durban and 
+            KwaZulu-Natal deserved a contracting firm that matched the quality of any 
+            national player — with the personal accountability of a local business.
+          </p>
+          <p class="about-body">
+            Today, we are a fully-licensed, NHBRC-enrolled building contractor with a 
+            multi-disciplinary team of engineers, architects, and site managers who bring 
+            precision and pride to every project. Whether it's a single residential plot 
+            in Hillcrest or a multi-million rand commercial development in Umhlanga, 
+            we approach every build with the same rigorous standards.
+          </p>
+
+          <div class="about-values">
+            <div class="about-value">
+              <div class="about-value-check"><i class="ph ph-check-bold"></i></div>
+              <span>NHBRC Registered</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-check"><i class="ph ph-check-bold"></i></div>
+              <span>CIDB Graded Contractor</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-check"><i class="ph ph-check-bold"></i></div>
+              <span>BBBEE Compliant</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-check"><i class="ph ph-check-bold"></i></div>
+              <span>ISO Quality Systems</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-check"><i class="ph ph-check-bold"></i></div>
+              <span>OHS Act Compliant</span>
+            </div>
+            <div class="about-value">
+              <div class="about-value-check"><i class="ph ph-check-bold"></i></div>
+              <span>Professional Indemnity Insured</span>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-gold">
+            <i class="ph ph-hard-hat"></i>
+            Start Your Project
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CONTACT / QUOTE SECTION
+  ================================================ -->
+  <section id="contact">
+    <div class="contact-bg-accent"></div>
+    <div class="container">
+      <div class="contact-inner">
+
+        <div class="contact-left reveal">
+          <div class="section-tag" style="color:var(--gold);">Get In Touch</div>
+          <h2 class="section-heading why-heading" style="color:#fff;">
+            Let's Build<br />Something Great
+          </h2>
+          <p class="contact-body">
+            Whether you have a detailed brief or just an idea, our project team is ready 
+            to listen. Reach out to request a free site visit, obligation-free quote, 
+            or expert consultation.
+          </p>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="ph ph-map-pin"></i></div>
+            <div>
+              <div class="contact-detail-label">Head Office</div>
+              <div class="contact-detail-value">Durban, KwaZulu-Natal, South Africa</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="ph ph-phone"></i></div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value">+27 (0) 31 000 0000</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="ph ph-envelope-simple"></i></div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">info@mittawaconstruction.co.za</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="ph ph-clock"></i></div>
+            <div>
+              <div class="contact-detail-label">Office Hours</div>
+              <div class="contact-detail-value">Mon – Fri: 07:00 – 17:00<br />Sat: 08:00 – 13:00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form reveal reveal-delay-2">
+          <div id="formContent">
+            <div class="form-title">Request a Free Quote</div>
+            <div class="form-sub">Complete the form and we'll respond within one business day.</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" placeholder="e.g. Sipho" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" placeholder="e.g. Dlamini" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" placeholder="you@company.co.za" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" placeholder="+27 82 000 0000" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="serviceType">Service Required *</label>
+              <select id="serviceType" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option value="tarring">Road & Driveway Tarring</option>
+                <option value="floorplans">Architectural Floor Plans</option>
+                <option value="residential">Residential Build</option>
+                <option value="commercial">Commercial Construction</option>
+                <option value="civil">General Civil Contracting</option>
+                <option value="sitevisit">Request Site Visit Only</option>
+                <option value="other">Other / Multiple Services</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="projectLocation">Project Location *</label>
+              <input type="text" id="projectLocation" placeholder="e.g. Umhlanga, KwaZulu-Natal" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="budget">Estimated Budget</label>
+                <select id="budget">
+                  <option value="" disabled selected>Select range...</option>
+                  <option>Under R 100,000</option>
+                  <option>R 100,000 – R 500,000</option>
+                  <option>R 500,000 – R 2,000,000</option>
+                  <option>R 2,000,000 – R 10,000,000</option>
+                  <option>Over R 10,000,000</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="timeline">Project Timeline</label>
+                <select id="timeline">
+                  <option value="" disabled selected>Select...</option>
+                  <option>Immediately</option>
+                  <option>Within 1–3 months</option>
+                  <option>3–6 months</option>
+                  <option>Planning phase</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Description</label>
+              <textarea id="message" placeholder="Briefly describe your project, site conditions, or any specific requirements..."></textarea>
+            </div>
+
+            <button class="form-submit" onclick="handleFormSubmit(event)">
+              <i class="ph ph-paper-plane-tilt"></i>
+              Submit Request
+            </button>
+            <div class="form-note">* Required fields. We respect your privacy — no spam, ever.</div>
+          </div>
+
+          <div class="form-success" id="formSuccess">
+            <i class="ph ph-check-circle"></i>
+            <h3>Request Received!</h3>
+            <p>Thank you for reaching out to Mittawa Construction. A member of our project team will contact you within one business day to discuss your requirements and arrange a site visit.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="nav-logo-main">MITTA<span style="color:var(--gold);">WA</span></div>
+            <div class="nav-logo-sub">Construction Group</div>
+          </div>
+          <p>
+            Durban's trusted partner for civil contracting, road construction, architectural 
+            design, and turnkey building — delivering quality you can see and trust you can feel.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" class="social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Road & Driveway Tarring</a></li>
+            <li><a href="#services">Architectural Floor Plans</a></li>
+            <li><a href="#services">Residential Dwellings</a></li>
+            <li><a href="#services">Commercial Projects</a></li>
+            <li><a href="#services">Civil Contracting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#gallery">Our Projects</a></li>
+            <li><a href="#why">Why Choose Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact">Request Site Visit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Compliance & Accreditation</h4>
+          <div class="footer-cert">
+            <div class="footer-cert-label">BBBEE Status</div>
+            <div class="footer-cert-value">Level [X] Contributor</div>
+          </div>
+          <div class="footer-cert">
+            <div class="footer-cert-label">CIDB Grade</div>
+            <div class="footer-cert-value">Grade [X]CE / GB</div>
+          </div>
+          <div class="footer-cert">
+            <div class="footer-cert-label">NHBRC Enrolment</div>
+            <div class="footer-cert-value">No. [XXXXXXX]</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; <span id="footerYear"></span> Mittawa Construction (Pty) Ltd. All rights reserved. Durban, KwaZulu-Natal.
+        </div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">POPIA Compliance</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="ph ph-arrow-up"></i>
+  </button>
+
+  <!-- ================================================
+       JAVASCRIPT
+  ================================================ -->
+  <script>
+    /* ------------------------------------------
+       NAVBAR SCROLL EFFECT
+    ------------------------------------------ */
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add('scrolled');
+        backToTop.classList.add('visible');
+      } else {
+        navbar.classList.remove('scrolled');
+        backToTop.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    /* ------------------------------------------
+       HAMBURGER MENU
+    ------------------------------------------ */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      if (isOpen) {
+        mobileNav.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* ------------------------------------------
+       SCROLL REVEAL ANIMATION
+    ------------------------------------------ */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ------------------------------------------
+       GALLERY FILTER
+    ------------------------------------------ */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.classList.remove('hidden');
+            item.style.animation = 'fadeIn 0.4s ease forwards';
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    /* ------------------------------------------
+       FORM SUBMISSION (Demo)
+    ------------------------------------------ */
+    function handleFormSubmit(e) {
+      e.preventDefault();
+
+      // Basic validation
+      const required = ['firstName', 'lastName', 'email', 'phone', 'serviceType', 'projectLocation'];
+      let valid = true;
+
+      required.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = '#e74c3c';
+          valid = false;
+          setTimeout(() => { el.style.borderColor = ''; }, 2000);
+        }
+      });
+
+      if (!valid) return;
+
+      // Show success
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    }
+
+    /* ------------------------------------------
+       FOOTER YEAR
+    ------------------------------------------ */
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    /* ------------------------------------------
+       SMOOTH ANCHOR OFFSET (for fixed nav)
+    ------------------------------------------ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const navHeight = navbar.offsetHeight;
+          const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
